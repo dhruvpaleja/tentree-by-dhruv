@@ -1,43 +1,597 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>tentree, rebuilt (concept by Dhruv Paleja)</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&display=swap">
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>tentree | Sustainable Clothing, Every Item Plants 10 Trees</title>
+<link rel="preconnect" href="https://cdn.shopify.com">
+<link rel="preconnect" href="https://www.tentree.ca">
 <style>
-:root{--bg:#f4f4f2;--ink:#111827;--muted:#555b55;--line:#dcdcd5;--ac:#516559;--acink:#ffffff;--btn:#516559;--btnink:#ffffff;--r:0px}
-*{box-sizing:border-box}body{margin:0;font-family:Arial, sans-serif;background:var(--bg);color:var(--ink)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.kicker{margin-top:40px;font-size:14px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.06em}
-h1{font-size:clamp(32px,4.4vw,56px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:10px 0 14px;max-width:1000px}
-.lead{font-size:20px;line-height:1.5;color:var(--muted);max-width:780px;margin:0 0 26px}
-.ba{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.12);aspect-ratio:1440/900;background:#000;user-select:none}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.ba .after{clip-path:inset(0 0 0 50%)}
-.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.2);pointer-events:none}
-.ba .handle:after{content:"\21C6";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.ba label{position:absolute;top:14px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;pointer-events:none}
-.ba .lb{left:14px}.ba .la{right:14px;background:var(--ac);color:var(--acink)}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.row{display:flex;gap:12px;margin:22px 0 0;flex-wrap:wrap}
-.btn{background:var(--btn);color:var(--btnink);text-decoration:none;padding:15px 22px;border-radius:var(--r);font-weight:700;font-size:16px}
-.btn.l{background:transparent;color:var(--ink);border:1px solid var(--line)}
-h2{font-size:30px;letter-spacing:-.02em;margin:60px 0 14px;font-weight:800}
-.chg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.chg div{border:1px solid var(--line);border-radius:14px;padding:20px;background:rgba(255,255,255,.6)}
-.chg b{display:block;font-size:18px;margin-bottom:6px}.chg span{color:var(--muted);font-size:15.5px;line-height:1.5}
-.also{font-size:15px;color:var(--muted)}.also li{margin:4px 0}
-footer{margin:70px 0 40px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}footer a{color:var(--ink)}
+@font-face{font-family:reforesta;src:url(https://www.tentree.ca/cdn/shop/t/905/assets/static.webfont.reforesta_medium.woff2?v=182481542727622376371796410815) format("woff2");font-display:swap}
+@font-face{font-family:merlo_neue_round;src:url(https://www.tentree.ca/cdn/shop/t/905/assets/static.webfont.merlo_neue_round_regular.woff2?v=44376589489754868571796410815) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:merlo_neue_round;src:url(https://www.tentree.ca/cdn/shop/t/905/assets/static.webfont.merlo_neue_round_bold.woff2?v=106126348519589756911796410815) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --green:#516559;--green-d:#475a4f;--stone:#f4f4f2;--cloud:#eeeee9;--ink:#111827;--grey:#424242;--mute:#6b7280;--line:#d9d9d3;--card:#e9e9e4;
+  --serif:reforesta,Arial,sans-serif;--sans:merlo_neue_round,Arial,sans-serif;
+  --pad:32px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);background:var(--stone);font-size:16px;line-height:1.5}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.wrap{padding:0 var(--pad)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;font:700 12px/1 var(--sans);letter-spacing:1.68px;text-transform:uppercase;border-radius:4px;transition:background .2s,color .2s}
+.btn-light{background:var(--cloud);color:var(--grey)}
+.btn-light:hover{background:#fff}
+.btn-green{background:var(--green);color:#fff;font-weight:400;letter-spacing:.3px}
+.btn-green:hover{background:var(--green-d)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:#000}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
 
-</style></head><body><div class="wrap">
-<div class="kicker">tentree · holiday landing page concept · 6 Dec 2026</div>
-<h1>Every tentree item plants 10 trees. Your holiday hero sells a shipping code.</h1>
-<p class="lead">Your best story is the one no other gift has: 10 trees per item, a tag code, and an Impact Wallet where the person you gave it to can see their trees. Right now that story lives in the top bar and in a section about 2,200px down the homepage, while the hero says &quot;Free Holiday Shipping&quot;. Your current Meta ads (about 29 live in Canada) are mostly new-arrivals catalogue shots with &quot;every piece plants 10 trees&quot; on the end. I rebuilt the holiday hero around the trees, with a gift-list builder that grows a forest as you add gifts. Drag the slider.</p>
-<div class="ba"><img src="before.png" alt="tentree today"><img class="after" id="after" src="after.png" alt="Rebuilt concept">
-<div class="handle" id="h"></div><label class="lb">Today</label><label class="la">Rebuilt</label>
-<input type="range" min="0" max="100" value="50" id="r" aria-label="Compare before and after"></div>
-<div class="row"><a class="btn" href="home.html">Open the rebuilt landing page &rarr;</a><a class="btn l" href="https://www.tentree.ca/">Compare with the live site</a></div>
-<h2>What changed</h2><div class="chg"><div><b>Lead with the trees</b><span>&quot;Every gift plants 10 trees.&quot; Free shipping stays in the bar, where it already is.</span></div><div><b>Gift list builder</b><span>For her, for him, stocking stuffers: add real products and watch the tree count and the grove grow (10 per item), with a running CAD total.</span></div><div><b>The tag as the twist</b><span>Each gift&#x27;s tree code becomes the unboxing moment: they register it and see where their trees are in the Impact Wallet, plus 25 reward points.</span></div><div><b>Proof up top</b><span>110M+ trees, 10 per item, B Corp. All yours, now in the first screen.</span></div><div><b>Same brand</b><span>Your reforesta and Merlo Neue Round fonts, forest green and stone, your photos and products.</span></div></div>
-<h2>UGC to run to it</h2><p style="color:#555b55;font-size:18px;line-height:1.5;max-width:780px">Your live ads are mostly catalogue cuts. We can turn around 10 UGC ads a week built around the tag: "I gifted my mom a forest" unboxings, secret santa under $50, a Christmas-morning fit check, the family forest. Cut for 9:16 and 4:5. Four concepts are mocked up at the bottom of the rebuilt page.</p>
+/* announcement */
+.ann{background:var(--green);color:#fff;height:40px;display:flex;align-items:center;justify-content:center;position:relative;font-size:13px;letter-spacing:.2px;text-transform:uppercase}
+.ann-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .5s;padding:0 200px;text-align:center}
+.ann-msg.on{opacity:1}
+.ann-msg a{text-decoration:underline;margin-left:4px}
+.ann-loc{position:absolute;right:var(--pad);top:0;height:40px;display:flex;align-items:center;gap:8px;text-transform:none;font-size:13px}
+.ann-loc svg{width:18px;height:18px}
 
-<footer>Unsolicited redesign concept by Dhruv Paleja, not affiliated with tentree. Ad count and copy from the Meta Ad Library (Canada, 6 Dec 2026). Photos, products, CAD prices and tree facts are tentree&#x27;s own, from tentree.ca.<br>Dhruv Paleja: performance creative and short-form video (2 years), web builds (5 years). <a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a></footer>
-</div><script>const r=document.getElementById('r'),a=document.getElementById('after'),h=document.getElementById('h');r.addEventListener('input',()=>{a.style.clipPath=`inset(0 0 0 ${r.value}%)`;h.style.left=r.value+'%'});</script>
-</body></html>
+/* header */
+.hdr{position:sticky;top:0;z-index:40;background:var(--cloud);border-bottom:1px solid var(--line);height:80px;display:flex;align-items:center;padding:0 var(--pad)}
+.logo img{width:35px;height:auto}
+.nav{display:flex;gap:32px;margin-left:48px}
+.nav a{font-size:12px;letter-spacing:.6px;text-transform:uppercase;padding:30px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-bottom-color:var(--ink)}
+.hdr-icons{margin-left:auto;display:flex;gap:20px;align-items:center}
+.hdr-icons a{position:relative;display:flex}
+.hdr-icons svg{width:24px;height:24px;stroke:var(--grey);fill:none;stroke-width:1.5}
+.cart-n{position:absolute;right:-6px;bottom:-4px;background:var(--grey);color:#fff;font-size:10px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center}
+.burger,.acct-m{display:none}
+.acct-m svg{width:24px;height:24px;stroke:var(--grey);fill:none;stroke-width:1.5}
+
+/* hero */
+.hero{position:relative;height:600px;overflow:hidden;background:#3b0a0f}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.slide.on{opacity:1;visibility:visible}
+.slide picture,.slide img{width:100%;height:100%;object-fit:cover}
+.slide-copy{position:absolute;left:var(--pad);bottom:56px;color:var(--cloud);max-width:640px}
+.slide-copy .pre{font-size:16px;text-transform:uppercase;letter-spacing:.3px;margin-bottom:10px}
+.slide-copy h1,.slide-copy h2{font-size:60px;line-height:1;margin-bottom:16px;max-width:560px}
+.slide-copy p{font-size:18px;line-height:1.35}
+.slide-copy small{display:block;font-size:14px;margin-top:6px}
+.slide-copy .btns{display:flex;gap:16px;margin-top:28px}
+.slide-copy .btns .btn{min-width:240px;min-height:60px;border-radius:2px}
+.hero-ctl{position:absolute;right:var(--pad);bottom:56px;display:flex;gap:10px;align-items:center}
+.hero-ctl button{width:44px;height:44px;border-radius:50%;background:rgba(238,238,233,.85);display:grid;place-items:center}
+.hero-ctl svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.6}
+.dots{display:flex;gap:8px;margin-right:10px}
+.dots button{width:8px;height:8px;border-radius:50%;background:rgba(238,238,233,.5)}
+.dots button.on{background:var(--cloud)}
+
+/* counter marquee */
+.count{background:var(--green-d);color:var(--cloud);overflow:hidden;white-space:nowrap;height:64px;display:flex;align-items:center}
+.count-track{display:inline-flex;animation:mq 40s linear infinite}
+.count-track span{font-family:var(--serif);font-size:26px;padding:0 28px;display:inline-flex;align-items:center;gap:28px}
+.count-track span i{font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
+.count-track svg{width:20px;height:20px;fill:var(--cloud);opacity:.7}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* section heads */
+.sec{padding-top:64px;padding-bottom:24px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.sec-head h2{font-size:36px;line-height:40px}
+.arrows{display:flex;gap:16px}
+.arrows button{width:56px;height:56px;border-radius:50%;background:#d6d6d1;display:grid;place-items:center;transition:background .2s}
+.arrows button:hover{background:#c4c4be}
+.arrows svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:1.4}
+.tabs{display:flex;gap:44px;border-bottom:2px solid var(--line);margin-bottom:34px}
+.tabs button{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:#7d7d78;padding-bottom:6px;margin-bottom:-2px;border-bottom:2px solid transparent}
+.tabs button[aria-selected=true]{color:var(--green);border-bottom-color:var(--green)}
+
+/* product rail */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 4*24px)/4.6);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:8px}
+.rail::-webkit-scrollbar{display:none}
+.pc{scroll-snap-align:start;display:block}
+.pc .im{display:block;aspect-ratio:4/5;background:var(--card);overflow:hidden}
+.pc .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pc:hover .im img{transform:scale(1.03)}
+.pc .nm{font-size:15px;margin-top:14px}
+.pc .pr{font-size:15px;color:var(--ink)}
+.pc .pr s{color:var(--mute);margin-left:6px}
+.pc .pr b{color:#a3341f;font-weight:400}
+.pc .st{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin-top:2px}
+.pc .st svg{width:72px;height:13px}
+
+/* gift list */
+.gl{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px}
+.gl-in{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:0}
+.gl-main{padding:56px var(--pad) 56px}
+.gl-main h2{font-size:44px;line-height:1.05;max-width:620px}
+.gl-main .lede{font-size:17px;color:#374151;max-width:560px;margin:14px 0 30px}
+.gl-filter{display:flex;gap:28px;margin-bottom:26px;border-bottom:2px solid var(--line)}
+.gl-filter button{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:#7d7d78;padding-bottom:6px;margin-bottom:-2px;border-bottom:2px solid transparent}
+.gl-filter button[aria-pressed=true]{color:var(--green);border-bottom-color:var(--green)}
+.gl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px}
+.gp .im{display:block;aspect-ratio:4/5;background:var(--card);overflow:hidden}
+.gp .im img{width:100%;height:100%;object-fit:cover}
+.gp .nm{font-size:14px;margin-top:10px;line-height:1.3}
+.gp .pr{font-size:14px;color:var(--mute)}
+.gp-row{display:flex;gap:6px;margin-top:10px}
+.gp select{flex:1;min-width:0;height:38px;border:1px solid var(--line);background:var(--stone);font:13px var(--sans);padding:0 8px;border-radius:2px;color:var(--ink)}
+.gp .add{height:38px;padding:0 12px;background:var(--green);color:#fff;font:700 11px var(--sans);letter-spacing:1.3px;text-transform:uppercase;border-radius:2px;white-space:nowrap}
+.gp .add:hover{background:var(--green-d)}
+.gp .add.done{background:var(--cloud);color:var(--grey)}
+.gl-side{background:var(--stone);border-left:1px solid var(--line);padding:56px 28px;position:relative}
+.gl-panel{position:sticky;top:104px}
+.gl-panel h3{font-size:28px;line-height:1.1}
+.forest{height:96px;margin:18px 0 6px;border-bottom:1px solid #c9cfc6;display:flex;align-items:flex-end;flex-wrap:wrap-reverse;align-content:flex-start;gap:0 2px;overflow:hidden}
+.forest svg{width:12px;height:22px;fill:var(--green);transform-origin:50% 100%;animation:grow .45s cubic-bezier(.3,1.4,.6,1) both}
+.forest svg:nth-child(3n){fill:#6d8577;height:18px}
+.forest svg:nth-child(4n+1){fill:var(--green-d);height:26px}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.forest .empty{font-size:14px;color:var(--mute);align-self:center;width:100%;text-align:center}
+.tally{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 18px}
+.tally strong{font-family:var(--serif);font-weight:400;font-size:34px;color:var(--green)}
+.tally span{font-size:14px;color:var(--mute)}
+.gl-items{list-style:none;max-height:260px;overflow:auto;border-top:1px solid var(--line)}
+.gl-items li{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.gl-items img{width:48px;height:60px;object-fit:cover;background:var(--card)}
+.gl-items .sz{color:var(--mute);font-size:12px}
+.gl-items button{font-size:12px;color:var(--mute);text-decoration:underline}
+.gl-sum{display:flex;justify-content:space-between;font-size:15px;margin:16px 0 4px}
+.gl-ship{font-size:13px;color:var(--mute);margin-bottom:18px}
+.gl-actions{display:grid;gap:10px}
+.gl-actions .btn{width:100%}
+.gl-share{font-size:13px;text-decoration:underline;color:var(--grey);justify-self:center;padding:6px}
+.gl-note{font-size:12px;color:var(--mute);margin-top:12px}
+
+/* categories */
+.cats{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 5*20px)/6);gap:20px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+.cats::-webkit-scrollbar{display:none}
+.cat{scroll-snap-align:start}
+.cat img{aspect-ratio:1;object-fit:cover;width:100%;background:var(--card)}
+.cat span{display:block;font-size:15px;margin-top:12px;line-height:1.3}
+
+/* trees */
+.trees{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:72px var(--pad) 80px}
+.trees h2{font-size:48px;line-height:1.1}
+.trees h3{font-family:var(--sans);font-size:24px;margin:20px 0 22px;letter-spacing:0}
+.trees p{font-size:18px;line-height:1.6;max-width:520px;color:#1f2937}
+.trees .btns{display:flex;gap:16px;margin-top:34px}
+.trees .btns .btn{flex:1;max-width:280px}
+.collage{position:relative;height:620px}
+.collage img{position:absolute;object-fit:cover}
+.collage .c1{left:0;top:0;width:58%;height:50%}
+.collage .c2{left:4.5%;top:50%;width:62%;height:50%;z-index:0}
+.collage .c3{right:6%;top:10.5%;width:42%;height:62%;z-index:1}
+
+/* rewards */
+.rw{background:var(--green-d);color:var(--cloud);position:relative;overflow:hidden}
+.rw-in{display:flex;align-items:center;justify-content:space-between;gap:40px;padding:72px var(--pad);position:relative;z-index:1}
+.rw h2{font-size:52px;line-height:1.1}
+.rw p{font-size:18px;margin-top:14px}
+.rw .btns{display:flex;gap:16px;flex-shrink:0}
+.rw .btns .btn{min-width:260px;min-height:56px}
+.rw-art{position:absolute;left:42%;top:-20px;height:130%;opacity:.55;pointer-events:none}
+
+/* forest cards */
+.fc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:24px var(--pad) 72px}
+.fc a{background:var(--green);color:var(--cloud);display:grid;grid-template-columns:1fr 160px;gap:20px;align-items:center;padding:40px;min-height:260px;transition:background .2s}
+.fc a:hover{background:var(--green-d)}
+.fc h3{font-size:34px;line-height:1.1}
+.fc p{font-size:16px;margin:12px 0 18px;max-width:380px}
+.fc u{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.fc img{width:160px;height:160px;object-fit:contain}
+.fc .auto svg{width:150px;height:150px;stroke:var(--cloud);fill:none;stroke-width:1.2;opacity:.85}
+
+/* footer */
+.ft{background:var(--cloud);border-top:1px solid var(--line);padding:56px var(--pad) 28px;font-size:14px}
+.ft-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.4fr;gap:40px}
+.ft h4{font:700 12px var(--sans);letter-spacing:1.6px;text-transform:uppercase;margin-bottom:16px}
+.ft li{list-style:none;margin-bottom:9px;color:#374151}
+.ft li a:hover{text-decoration:underline}
+.certs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.certs span{border:1px solid var(--line);background:var(--stone);padding:12px 10px;font-size:12px;line-height:1.3;text-align:center;color:var(--grey)}
+.ft .sign p{color:#374151;margin-bottom:12px}
+.ft .refer{display:inline-block;margin:6px 0 18px;font:700 12px var(--sans);letter-spacing:1.6px;text-transform:uppercase;border-bottom:1px solid;padding-bottom:2px}
+.soc{display:flex;gap:16px}
+.soc svg{width:22px;height:22px;fill:var(--grey)}
+.land{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;color:var(--mute);font-size:13px;line-height:1.6;max-width:900px}
+.copy{margin-top:16px;color:var(--mute);font-size:12px}
+
+/* concept note */
+.cn{background:var(--stone);border-top:1px solid var(--line);padding:40px var(--pad) 48px}
+.cn details{max-width:1100px}
+.cn summary{cursor:pointer;font-size:15px;color:var(--grey);list-style:none;display:flex;align-items:center;gap:10px}
+.cn summary::-webkit-details-marker{display:none}
+.cn summary:before{content:"+";font-size:20px;width:20px}
+.cn details[open] summary:before{content:"\2212"}
+.cn-body{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px}
+.cn-body figure{margin:0}
+.cn-body figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.cn-body img{border:1px solid var(--line)}
+.cn ul{font-size:15px;line-height:1.6;color:#374151;padding-left:18px;margin-top:4px}
+.cn ul li{margin-bottom:8px}
+.disc{font-size:12px;color:var(--mute);margin-top:28px}
+
+/* responsive */
+@media (max-width:1100px){
+  .gl-in{grid-template-columns:minmax(0,1fr)}
+  .gl-side{border-left:0;border-top:1px solid var(--line)}
+  .gl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rail{grid-auto-columns:calc((100% - 2*20px)/3.2)}
+  .cats{grid-auto-columns:calc((100% - 3*16px)/4.2)}
+  .rw-in{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:767px){
+  :root{--pad:16px}
+  .ann{font-size:11px;height:40px;line-height:1.35}
+  .ann-msg{padding:0 12px}
+  .ann-loc{display:none}
+  .hdr{height:56px}
+  .nav{display:none}
+  .burger{display:flex;margin-right:16px}
+  .acct-m{display:flex}
+  .logo{position:absolute;left:50%;transform:translateX(-50%)}
+  .burger svg{width:24px;height:24px;stroke:var(--grey);stroke-width:1.5;fill:none}
+  .hdr-icons{gap:16px}
+  .hdr-icons .acct{display:none}
+  .hero{height:640px}
+  .slide-copy{left:16px;right:16px;bottom:72px}
+  .slide-copy .pre{font-size:13px}
+  .slide-copy h1,.slide-copy h2{font-size:38px;max-width:none}
+  .slide-copy p{font-size:16px}
+  .slide-copy .btns{flex-direction:column;gap:10px;margin-top:20px}
+  .slide-copy .btns .btn{min-width:0;width:52%;min-height:50px}
+  .hero-ctl{left:16px;right:auto;bottom:22px}
+  .hero-ctl .arw{display:none}
+  .count{height:52px}
+  .count-track span{font-size:20px}
+  .sec{padding-top:44px;padding-bottom:16px}
+  .sec-head h2{font-size:28px;line-height:32px}
+  .arrows{display:none}
+  .tabs{gap:24px;margin-bottom:22px}
+  .tabs button{font-size:13px;letter-spacing:1.5px}
+  .rail{grid-auto-columns:64%;gap:12px}
+  .pc .nm,.pc .pr{font-size:14px}
+  .gl{margin-top:40px}
+  .gl-main{padding:40px 16px}
+  .gl-main h2{font-size:32px}
+  .gl-main .lede{font-size:16px}
+  .gl-filter{gap:18px;overflow-x:auto}
+  .gl-filter button{white-space:nowrap;font-size:12px}
+  .gl-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:46%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+  .gp{scroll-snap-align:start}
+  .gp-row{flex-direction:column}
+  .gl-side{padding:36px 16px}
+  .cats{grid-auto-columns:42%;gap:12px}
+  .cat span{font-size:14px}
+  .trees{grid-template-columns:minmax(0,1fr);padding:44px 16px 56px;gap:32px}
+  .trees h2{font-size:34px}
+  .trees h3{font-size:19px;margin:14px 0}
+  .trees p{font-size:16px}
+  .trees .btns{gap:10px}
+  .collage{height:380px;order:-1}
+  .rw-in{padding:48px 16px}
+  .rw h2{font-size:34px}
+  .rw p{font-size:16px}
+  .rw .btns{flex-direction:column;width:100%}
+  .rw .btns .btn{min-width:0;width:100%}
+  .rw-art{left:30%}
+  .fc{grid-template-columns:minmax(0,1fr);padding:16px 16px 48px;gap:16px}
+  .fc a{grid-template-columns:1fr 96px;padding:28px 22px;min-height:0}
+  .fc h3{font-size:26px}
+  .fc img,.fc .auto svg{width:96px;height:96px}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:32px 20px}
+  .ft-grid>div:first-child,.ft-grid>div:last-child{grid-column:1/-1}
+  .cn-body{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="ann" role="region" aria-label="Announcements">
+  <div class="ann-msg on">Proudly Canadian, every item plants 10 trees</div>
+  <div class="ann-msg">Free shipping: order by Dec 15th, get it by Dec 24th. Code: FREESHIP</div>
+  <div class="ann-msg">3-item &amp; 5-item mystery boxes are back <a href="https://www.tentree.ca/collections/mystery-bags">Shop</a></div>
+  <div class="ann-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M8 3.6v16.8A11 11 0 0 1 8 3.6zM16 3.6a11 11 0 0 1 0 16.8z" fill="#d52b1e"/><path d="M12 7l1 2.2 1.3-.5-.6 3 1.4-.6-.3 1.2 1.2.2-1.6 1.4.4 1.1L13 14v2.4h-2V14l-1.8.9.4-1.1L8 12.4l1.2-.2-.3-1.2 1.4.6-.6-3 1.3.5z" fill="#d52b1e"/></svg>Canada, EN [$CAD]</div>
+</div>
+
+<header class="hdr">
+  <button class="burger" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="acct-m" href="https://www.tentree.ca/account" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/></svg></a>
+  <a class="logo" href="https://www.tentree.ca/" aria-label="tentree home"><img src="https://www.tentree.ca/cdn/shop/files/tentreelogo_grey_svg_big.svg" alt="tentree" width="35" height="24"></a>
+  <nav class="nav" aria-label="Main">
+    <a href="https://www.tentree.ca/collections/womens">Womens</a>
+    <a href="https://www.tentree.ca/collections/mens">Mens</a>
+    <a href="https://www.tentree.ca/collections/accessories">Accessories</a>
+    <a href="https://www.tentree.ca/collections/go-climate-plus">Climate+</a>
+    <a href="https://www.tentree.ca/pages/sustainability">Impact</a>
+    <a href="#gift-list">Gift Guide</a>
+  </nav>
+  <div class="hdr-icons">
+    <a class="acct" href="https://www.tentree.ca/account" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/></svg></a>
+    <a href="https://www.tentree.ca/search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.5 15.5L21 21"/></svg></a>
+    <a href="https://www.tentree.ca/cart" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-n">0</span></a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-roledescription="carousel" aria-label="Holiday offers">
+  <div class="slide on" aria-label="1 of 3">
+    <picture><source media="(max-width:767px)" srcset="https://www.tentree.ca/cdn/shop/files/FW26_GiftGuidePt2_Phase1_Mobile2_FA.jpg?width=800"><img src="https://www.tentree.ca/cdn/shop/files/FW26_GiftGuidePt2_Phase1_Homepage_Desktop2_FA.jpg?width=2000" alt="Two tentree gift bags with knitwear, held out on a deep red background"></picture>
+    <div class="slide-copy">
+      <div class="pre">Order by Dec 15th. Get it by Dec 24th.</div>
+      <h1>Free Holiday Shipping</h1>
+      <p>Use code FREESHIP at checkout.</p><small>Canada and US orders only.</small>
+      <div class="btns"><a class="btn btn-light" href="https://www.tentree.ca/collections/eco-gifts-for-her">Women's Gifts</a><a class="btn btn-light" href="https://www.tentree.ca/collections/eco-gifts-for-him">Men's Gifts</a></div>
+    </div>
+  </div>
+  <div class="slide" aria-label="2 of 3">
+    <picture><source media="(max-width:767px)" srcset="https://www.tentree.ca/cdn/shop/files/FW26_GiftGuidePt2_Mobile1_FA.jpg?width=800"><img src="https://www.tentree.ca/cdn/shop/files/FW26_GiftGuidePt2_Homepage_Desktop1_FA.jpg?width=2000" alt="" loading="lazy"></picture>
+    <div class="slide-copy">
+      <div class="pre">Order by Dec 21st. Get it by Dec 24th.</div>
+      <h2>$10 Express Holiday Shipping</h2>
+      <small>Canada and US orders only.</small>
+      <div class="btns"><a class="btn btn-light" href="https://www.tentree.ca/collections/eco-gifts-under-80">Gifts Under $80</a><a class="btn btn-light" href="https://www.tentree.ca/collections/eco-gifts-stocking-stuffers">Stocking Stuffers</a></div>
+    </div>
+  </div>
+  <div class="slide" aria-label="3 of 3">
+    <picture><source media="(max-width:767px)" srcset="https://www.tentree.ca/cdn/shop/files/FW26_GiftGuidePt2_Phase3_Mobile1_FA.jpg?width=800"><img src="https://www.tentree.ca/cdn/shop/files/FW26_GiftGuidePt2_Phase3_Homepage_Desktop1_FA.jpg?width=2000" alt="" loading="lazy"></picture>
+    <div class="slide-copy">
+      <h2>Last-Minute Gift Ideas</h2>
+      <p>Give trees with a Climate+ package, or let them choose with an e-gift code.</p>
+      <div class="btns"><a class="btn btn-light" href="https://www.tentree.ca/products/e-gift-code">E-Gift Codes</a><a class="btn btn-light" href="https://www.tentree.ca/collections/go-climate-plus">Climate+ Packages</a></div>
+    </div>
+  </div>
+  <div class="hero-ctl">
+    <div class="dots" role="tablist" aria-label="Choose slide"></div>
+    <button class="arw" data-dir="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="arw" data-dir="1" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+
+<div class="count" aria-label="124,579,854 trees we've planted together">
+  <div class="count-track" aria-hidden="true"></div>
+</div>
+
+<section class="gl" id="gift-list" aria-labelledby="gl-h">
+  <div class="gl-in">
+    <div class="gl-main">
+      <h2 id="gl-h">Build your gift list and watch the trees add up</h2>
+      <p class="lede">Pick a size, add it to the list, and every gift plants 10 trees. When you're done, the whole list goes to your cart in one tap, or share it so someone else can buy from it.</p>
+      <div class="gl-filter" role="group" aria-label="Filter gifts">
+        <button aria-pressed="true" data-f="all">All gifts</button>
+        <button aria-pressed="false" data-f="her">For her</button>
+        <button aria-pressed="false" data-f="him">For him</button>
+        <button aria-pressed="false" data-f="small">Under $50</button>
+      </div>
+      <div class="gl-grid" id="gl-grid"></div>
+    </div>
+    <aside class="gl-side" aria-label="Your gift list">
+      <div class="gl-panel">
+        <h3 id="gl-title">Your gift list</h3>
+        <div class="forest" id="forest" aria-hidden="true"></div>
+        <div class="tally"><strong id="trees">0 trees</strong><span id="count">0 gifts</span></div>
+        <ul class="gl-items" id="gl-items"></ul>
+        <div class="gl-sum"><span>Subtotal</span><span id="sub">CA$0.00</span></div>
+        <div class="gl-ship" id="ship">Order by Dec 15th with code FREESHIP to get it by Dec 24th.</div>
+        <div class="gl-actions">
+          <a class="btn btn-ink" id="to-cart" href="#" aria-disabled="true">Add list to cart</a>
+          <button class="gl-share" id="share" type="button">Copy a link to this list</button>
+        </div>
+        <p class="gl-note" id="share-msg" role="status"></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="na-h">
+  <div class="sec-head"><h2 id="na-h">New Arrivals</h2><div class="arrows" data-rail="na"><button data-dir="-1" aria-label="Scroll left"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6M15 6l-6 6 6 6"/></svg></button><button data-dir="1" aria-label="Scroll right"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6M9 6l6 6-6 6"/></svg></button></div></div>
+  <div class="tabs" role="tablist" data-group="na">
+    <button role="tab" aria-selected="true" data-k="naW">Women's</button>
+    <button role="tab" aria-selected="false" data-k="naM">Men's</button>
+    <button role="tab" aria-selected="false" data-k="naA">Accessories</button>
+  </div>
+  <div class="rail" id="rail-na"></div>
+</section>
+
+<section class="sec wrap" aria-labelledby="cat-h">
+  <div class="sec-head"><h2 id="cat-h">Most Popular Categories</h2><div class="arrows" data-rail="cats"><button data-dir="-1" aria-label="Scroll left"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6M15 6l-6 6 6 6"/></svg></button><button data-dir="1" aria-label="Scroll right"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6M9 6l6 6-6 6"/></svg></button></div></div>
+  <div class="cats" id="rail-cats"></div>
+</section>
+
+<section class="trees" aria-labelledby="tr-h">
+  <div>
+    <h2 id="tr-h">Every Item Plants 10 Trees</h2>
+    <h3>Join Us in Protecting the World We Play In</h3>
+    <p>We're on a mission to restore the planet by planting trees and creating Earth-First, sustainably made apparel. For each tentree item sold, we plant trees worldwide that capture carbon, restore ecosystems, protect wildlife habitats, and create jobs in communities that need them most. Our goal is to plant 1 billion trees with you by 2030.</p>
+    <div class="btns"><a class="btn btn-green" href="https://www.tentree.ca/pages/sustainability">Our Impact</a><a class="btn btn-green" href="https://www.tentree.ca/pages/about">About Us</a></div>
+  </div>
+  <div class="collage">
+    <img class="c1" src="https://www.tentree.ca/cdn/shop/files/trash_talk_section_worker_big_2.jpg?width=900" alt="A tree planter at work in a grassy field" loading="lazy">
+    <img class="c2" src="https://www.tentree.ca/cdn/shop/files/trash_talk_section_plant_big_2.jpg?width=900" alt="A seedling planted in red soil" loading="lazy">
+    <img class="c3" src="https://www.tentree.ca/cdn/shop/files/trash_talk_section_river_big_2.jpg?width=800" alt="Aerial view of a river through mangrove forest" loading="lazy">
+  </div>
+</section>
+
+<section class="rw" aria-labelledby="rw-h">
+  <img class="rw-art" src="https://www.tentree.ca/cdn/shop/files/Get_Rewarded_FA.svg" alt="" aria-hidden="true">
+  <div class="rw-in">
+    <div><h2 id="rw-h">Get Rewarded For Doing Good</h2><p>Join our Rewards Program to earn points that can be used as a cash on future purchases.</p></div>
+    <div class="btns"><a class="btn btn-light" href="https://www.tentree.ca/account/register?return_url=/pages/rewards/">Create Account</a><a class="btn btn-light" href="https://www.tentree.ca/account/login?return_url=/pages/rewards/">Log In To View Points</a></div>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="bs-h">
+  <div class="sec-head"><h2 id="bs-h">Bestsellers</h2><div class="arrows" data-rail="bs"><button data-dir="-1" aria-label="Scroll left"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6M15 6l-6 6 6 6"/></svg></button><button data-dir="1" aria-label="Scroll right"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6M9 6l6 6-6 6"/></svg></button></div></div>
+  <div class="tabs" role="tablist" data-group="bs">
+    <button role="tab" aria-selected="true" data-k="bsM">Men's</button>
+    <button role="tab" aria-selected="false" data-k="bsW">Women's</button>
+  </div>
+  <div class="rail" id="rail-bs"></div>
+</section>
+
+<section class="fc" aria-label="Plant more trees">
+  <a href="https://impact.tentree.com/welcome">
+    <div><h3>Get your own interactive virtual forest</h3><p>Register trees and get your own virtual forest island that will change as you plant.</p><u>Learn more</u></div>
+    <img src="https://www.tentree.ca/cdn/shop/files/Virtual_Forest_FA.svg" alt="" loading="lazy">
+  </a>
+  <a class="auto" href="https://www.tentree.ca/collections/go-climate-plus">
+    <div><h3>Tree Planting on Auto Pilot</h3><p>Plant trees monthly to offset your lifestyle or just to help your planet cool off.</p><u>Subscribe Now</u></div>
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44"/><path d="M60 16a44 44 0 0 1 44 44" stroke-width="3"/><path d="M98 52l6 8 7-8"/><path d="M60 88V60M60 60l-14-10M60 66l14-10M46 50c-6-10 2-20 14-20s20 10 14 20"/></svg>
+  </a>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="ft-grid">
+    <div>
+      <h4>Certifications</h4>
+      <div class="certs"><span>Certified B Corporation</span><span>The Climate Label</span><span>Science Based Targets initiative</span><span>Restorative Coalition</span></div>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <ul><li><a href="https://www.tentree.ca/pages/contact">Contact</a></li><li><a href="https://www.tentree.ca/pages/help-center">Help centre</a></li><li><a href="https://www.tentree.ca/pages/help-center">Shipping</a></li><li><a href="https://returns.tentree.ca/">Returns &amp; Exchanges</a></li><li><a href="https://www.tentree.ca/pages/klarna-faq">Klarna FAQ</a></li></ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul><li><a href="https://www.tentree.ca/pages/store-locator">Store Locator</a></li><li><a href="https://www.tentree.ca/pages/fit-guide">Fit Guide</a></li><li><a href="https://www.tentree.ca/pages/circularity">Trade In Program</a></li><li><a href="https://www.tentree.ca/pages/wholesale-request">Become a Retailer</a></li><li><a href="https://share.hsforms.com/13U6Z6EOQTPi13Qoj4UFT6Ac2xcd">Corporate Product Orders</a></li><li><a href="https://www.tentree.ca/pages/careers">Careers</a></li><li><a href="https://cdn.shopify.com/s/files/1/2404/6643/files/2024_Reporting_-_Ten_Tree_International_Inc_signed.pdf">Canadian Transparency Act</a></li></ul>
+    </div>
+    <div class="sign">
+      <h4>Connected</h4>
+      <p><strong>Join tentree's email &amp; text list for exclusive event early access</strong></p>
+      <p>Sign up for insider info on sales, new arrivals, and more.</p>
+      <a class="refer" href="https://www.tentree.ca/pages/refer-a-friend">Give 20%, Get $20</a>
+      <div class="soc">
+        <a href="https://www.instagram.com/tentree/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3.1 0-4.1.1C3.8 2.3 2.3 3.8 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 4.1 1.7 5.6 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c4.1-.2 5.6-1.7 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-4.1-1.7-5.6-5.8-5.8C15.1 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 3 .1 4 1.2 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.9-1.1 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-3-.1-4-1.2-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.9 1.1-4 4.1-4.1 1-.1 1.3-.1 4-.1z"/></svg></a>
+        <a href="https://www.facebook.com/tentree" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.3 2 10.3 3.5 10.3 6v2H8v3h2.3v11H14V11h2.6l.4-3z"/></svg></a>
+        <a href="https://www.tiktok.com/@tentree" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.5a2.9 2.9 0 1 1-2.1-2.8V9.3a6.3 6.3 0 1 0 5.4 6.2V8.8a7.6 7.6 0 0 0 4.4 1.4V6.9a4.4 4.4 0 0 1-4.4-4.4z"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <p class="land">We acknowledge that our company is based on the traditional, ancestral and unceded territories of the Coast Salish Nations: xʷməθkʷəy̓əm (Musqueam), Sḵwx̱wú7mesh (Squamish) and səlil̓ilw̓ətaʔɬ (Tsleil-Waututh).</p>
+  <p class="copy">&copy; 2026. All Rights Reserved.</p>
+</footer>
+
+<section class="cn" aria-label="About this concept">
+  <details>
+    <summary>What changed from tentree.ca, and the before/after</summary>
+    <div class="cn-body">
+      <div>
+        <ul>
+          <li>Same page, same fonts (reforesta, merlo neue round), colours, logo, photos, copy and products, pulled from tentree.ca on 6 Dec 2026.</li>
+          <li>The tree counter moved from the middle of the page to directly under the hero, so "124 million trees" is the second thing a shopper reads.</li>
+          <li>New gift list: choose sizes, see the trees add up (10 per item), send the whole list to the Shopify cart in one tap through a cart permalink with real variant IDs, or copy a link to share the list.</li>
+          <li>Everything else keeps the live order: New Arrivals, categories, the 10 trees story, Rewards, Bestsellers, virtual forest, footer.</li>
+        </ul>
+      </div>
+      <figure><img src="before.png" alt="tentree.ca homepage as it looked on 6 Dec 2026" loading="lazy"><figcaption>Before: tentree.ca on 6 Dec 2026 at 1440px.</figcaption></figure>
+    </div>
+  </details>
+  <p class="disc">Unsolicited concept by Dhruv Paleja (dhruvpaleja.vercel.app). Not affiliated with tentree. Product data, photos and fonts belong to tentree and are shown only to illustrate the idea.</p>
+</section>
+
+<script>
+const CDN='https://cdn.shopify.com/s/files/1/2404/6643/';
+const img=(p,w=600)=>(p.startsWith('http')||p.startsWith('//')?p.replace(/^\/\//,'https://'):CDN+'files/'+p)+'?width='+w;
+const P=(h,t,p,i,r,n,c)=>({h,t,p,i,r,n,c});
+const DATA={
+ naW:[P('bowery-sweater-dark-forest-green','Bowery Sweater',88,'Womens-Recycled-Polyester-Cotton-Sweater-TCW7146-2012_188_A_1_1.jpg',4.7,3),P('skyline-vest-ashwood','Skyline Vest',178,'Brown-Women_s-Insulated-Quilted-Vest-TCW6654-6303_6_resized.png',5,3),P('morrell-fleck-sweater-mauve-stone-fleck','Morrell Fleck Sweater',98,'Purple-Highline-Nep-Crew-Sweater-TCW6739-6399_4_resized.png',4.9,14),P('westview-sweater-pale-oak','Westview Sweater',88,'TCW7145-2858_A_5.jpg',5,2),P('flint-pant-ashwood','Flint Pant',118,'Brown-Women_s-Wide-Leg-High-rise-Pant-TCW6649-6303_6.png',4.7,10),P('mesa-sweater-ashwood-heather','Mesa Sweater',98,'Brown-Women_s-Relaxed-Organic-Cotton-Sweater-TCW6645-6304_4.png',4.9,19),P('temple-fleck-sweater-mauve-stone-fleck','Temple Fleck Sweater',null,'Purple-Women_s-Hooded-Open-Stitch-Sweater-TCW6643-6399_2_resized.jpg',5,5),P('vancouver-dress-ashwood','Vancouver Dress',null,'Brown-Women_s-V-neck-Fleece-Dress-TCW6652-6303_2.png',4.9,16),P('dunes-shacket-meteorite-black-heather','Dunes Shacket',null,'Black-Quilted-Shacket-TCW5967-0451_1.jpg',4.6,36)],
+ naM:[P('colville-button-up','Quilted Colville Overshirt',108,'Black-Quilt-Knit-Regular-Fit-Set-in-Shirt-TCM2676-0451_7.jpg'),P('m-bear-claw-t','Bear Claw T-Shirt',45,'//cdn.shopify.com/s/files/1/2404/6643/products/BlackBearGraphicTeeTCM3685-0451-1264_3.jpg'),P('treefleece-classic-crew','Reynard Crew',78,'Black-Mens-Eco-Friendly-Pullover-TCM2563-0164_4.jpg'),P('m-juniper-zip-hoodie','Juniper Zip Hoodie',98,'Black-Tree-Graphic-Zip-Up-Hoodie-TCM1764-0451_3.jpg'),P('quilted-full-zip-meteorite-black-heather','Begbie Full Zip',108,'Black-Mock-Neck-Full-Front-Zip-Sweatshirt-TCM5420-0451_4_resized.png'),P('juniper-cork-patch-t-shirt-midnight-blue-heather-cork-patch','Juniper Cork Patch T-Shirt',45,'Blue-Crew-Neck-Graphic-Shortsleeve-T-Shirt-TCM5992-3534_2.jpg'),P('mobius-35l-backpack-meteorite-black-white','Mobius 35L Backpack',138,'Black-35L-Travel-Backpack-TAU6090-1320_10.jpg'),P('astir-longsleeve-meteorite-black-heather','Astir Longsleeve',68,'Black-Regular-TreeBlend-Longsleeve-Polo-TCM6283-0451_1.jpg')],
+ naA:[P('ankle-socks-2-pack','Hornby Socks (2-Pack)',12,'//cdn.shopify.com/s/files/1/2404/6643/products/Black-White-2Pack-Sports-Ankle-Socks_TAU4293_2210_2.jpg'),P('cotton-patch-beanie-meteorite-black','Alden Beanie',35,'Black-Eco-Friendly-Cotton-Beanie-TAU3832-0164_2.jpg'),P('sweat-sock-2-pack-meteorite-black-white','Gambier Socks (2-Pack)',16,'Black-2-Pack-Hemp-Blend-High-Sweat-Socks-TAU5865-1320_1_d7c92f93-5f3f-4310-8a14-bc0aa70c33ac.jpg'),P('mobius-35l-backpack-meteorite-black-white','Mobius 35L Backpack',138,'Black-35L-Travel-Backpack-TAU6090-1320_10.jpg'),P('bayview-25l-backpack-meteorite-black','Bayview 25L Backpack',128,'Black-Recycled-Polyester-Daily-Backpack-TAU6554-0164_1.jpg'),P('sombrio-clip-bag-golden-brown','Sombrio Clip Bag',30,'Brown-Recycled-Mini-Clip-Bags-TAU6555-0061_3_resized.png'),P('valdes-hip-pack-mauve-stone','Valdes Hip Pack',45,'Purple-Recycled-Polyester-Hip-Pack-TAU6250-6295_4.png'),P('ruxton-packable-backpack-mauve-stone','Ruxton Packable Backpack',78,'Purple-Sustainable-Water-Repellent-Backpack-TAU5866-6295_4.png')],
+ bsM:[P('stretch-forest-shirt-blue-horizon-canyon-stripe','Stretch Forest Shirt',88,'Blue-Men_s-Stretch-Shirt-TCM6669-6354_4.jpg',5,1),P('astir-longsleeve-dark-forest-green-mid-grey','Astir Longsleeve',68,'Multi-Regular-TreeBlend-Longsleeve-Polo-TCM6283-6700_4.png',4.9,14),P('juniper-hoodie-pine-green-heather-white-1','Juniper Hoodie',88,'Green-Heather-Fleece-Regular-Fit-Set-In-Hoodie-TCM1763-6425_2.jpg',4.9,559),P('reynard-crew-pine-green','Reynard Crew',78,'Green-TreeFleece-Classic-Crew-TCM2563-6299_4_resized.jpg',4.9,189),P('reynard-hoodie-shadow','Reynard Hoodie',88,'Purple-TreeFleece-Reynard-Hoodie-TCM2561-6305_4.png',4.8,201),P('astir-polo-updated-fit-meteorite-black-heather','Astir Polo',null,'Black-Treeblend-Regular-Fit-Polo-TCM6522-0451_1.jpg',4.2,85),P('m-atlas-sweatpant','Atlas Sweatpant',78,'BlackMen_sOrganicCottonJoggers_TCM1471-0361_2_1.jpg',4.8,1759),P('treeblend-baker-t-shirt-blue-horizon-heather','TreeBlend Baker T-Shirt',null,'Blue-Treeblend-Regular-Fit-Crew-Neck-T-shirt-TCM1869-6302_2.jpg',4.8,583),P('juniper-t-shirt-cider-heather-white','Juniper T-Shirt',null,'Yellow-Treeblend-Regular-Fit-Crew-Neck-T-shirt-TCM1761-6550_2.jpg',4.9,672)],
+ bsW:[P('womens-mystery-bag',"Women's Mystery Box (5 Items)",170,'WI25_GivingTuesday_PDP_5-Item-Mystery-Box_Womens_Hover_FA.jpg',null,null,375),P('womens-mini-mystery-box-3-items-multi',"Women's Mini Mystery Box (3 Items)",98,'WI25_GivingTuesday_PDP_3-Item-Mystery-Box_Womens_Hover_FA.jpg',null,null,195),P('womens-high-rise-organic-cotton-legging','Alta Legging',40,'Black-Women_sBlackHigh-RiseLegging-TCW4429-0164_4.jpg'),P('inmotion-high-rise-legging','Granville Legging',68,'Black-Womens-High-Waisted-Leggings-TCW6228-0164_2.jpg'),P('w-bamone-sweatpant','Bamone Sweatpant',78,'//cdn.shopify.com/s/files/1/2404/6643/products/Black-Womens-Organic-Cotton-Sweatpants-TCW1521-0361_2.jpg'),P('w-treefleece-bamone-sweatpant','TreeFleece Bamone Sweatpant',78,'Black-Womens-Eco-Friendly-Sweatpants-TCW3173-0164_3.jpg'),P('womens-basic-tee','TreeBlend Winslow T-Shirt',45,'Black-TreeBlend-Classic-T-Shirt-TCW2455-0164_3.png')]
+};
+const CATS=[["Women's Sweaters & Cardigans",'FW26_HomepageCarousals_350x350_Womens_Sweaters.jpg','womens-sweaters-cardigans'],["Men's Sweaters",'FW26_HomepageCarousals_350x350_Mens_Sweaters.jpg','mens-sweaters-cardigans'],["Women's Joggers & Pants",'FW26_HomepageCarousals_350x350_Womens_Pants.jpg','womens-pants'],["Men's Sweatpants, Joggers & Pants",'FW26_HomepageCarousals_350x350_Mens_Pants.jpg','mens-pants'],["Women's Hoodies & Sweatshirts",'FW26_HomepageCarousals_350x350_Womens_Hoodies_Sweatshirts.jpg','womens-hoodies-sweatshirts'],["Men's Hoodies & Sweatshirts",'FW26_HomepageCarousals_350x350_Mens_Hoodies_Sweatshirts.jpg','mens-hoodies-sweatshirts'],["Women's Jackets & Coats",'FW26_HomepageCarousal_350x350_Womens_Jackets_Coats.jpg','womens-jackets-coats'],["Men's Jackets & Coats",'FW26_HomepageCarousals_350x350_Mens_Jackets_Coats.jpg','mens-jackets-coats'],["Hats",'FW26_HomepageCarousals_350x350_Hats.jpg','accessories'],["Bags",'FW26_HomepageCarousals_350x350_Bags.jpg','accessories']];
+// gift picks with real Shopify variant IDs (size, id, in stock)
+const G=(h,t,p,i,tag,v)=>({h,t,p,i,tag,v});
+const GIFTS=[
+ G('juniper-hoodie-pine-green-heather-white-1','Juniper Hoodie',88,'Green-Heather-Fleece-Regular-Fit-Set-In-Hoodie-TCM1763-6425_2.jpg','him',[['S',46195146916026,1],['M',46195146948794,1],['L',46195146981562,1],['XL',46195147014330,1],['XXL',46195147047098,1]]),
+ G('mesa-sweater-ashwood-heather','Mesa Sweater',98,'Brown-Women_s-Relaxed-Organic-Cotton-Sweater-TCW6645-6304_4.png','her',[['XS',46195168608442,1],['S',46195168641210,1],['M',46195168673978,1],['L',46195168706746,1],['XL',46195168739514,0]]),
+ G('reynard-crew-pine-green','Reynard Crew',78,'Green-TreeFleece-Classic-Crew-TCM2563-6299_4_resized.jpg','him',[['S',46195129417914,0],['M',46195129450682,0],['L',46195129483450,0],['XL',46195129516218,1],['XXL',46195129548986,1]]),
+ G('bowery-sweater-dark-forest-green','Bowery Sweater',88,'Womens-Recycled-Polyester-Cotton-Sweater-TCW7146-2012_188_A_1_1.jpg','her',[['XS',50948674715834,1],['S',50948674748602,1],['M',50948674781370,1],['L',50948674814138,1],['XL',50948674846906,1]]),
+ G('m-atlas-sweatpant','Atlas Sweatpant',78,'BlackMen_sOrganicCottonJoggers_TCM1471-0361_2_1.jpg','him',[['S',41607327613114,1],['M',41607327645882,1],['L',41607327678650,1],['XL',41607327711418,1],['XXL',41607327744186,1]]),
+ G('w-treefleece-bamone-sweatpant','TreeFleece Bamone Sweatpant',78,'Black-Womens-Eco-Friendly-Sweatpants-TCW3173-0164_3.jpg','her',[['XS',41607514849466,1],['S',41607514882234,1],['M',41607514915002,1],['L',41607514947770,1],['XL',41607514980538,1]]),
+ G('morrell-fleck-sweater-mauve-stone-fleck','Morrell Fleck Sweater',98,'Purple-Highline-Nep-Crew-Sweater-TCW6739-6399_4_resized.png','her',[['XS',46195164741818,1],['S',46195164774586,1],['M',46195164807354,1],['L',46195164840122,1],['XL',46195164872890,1]]),
+ G('m-juniper-zip-hoodie','Juniper Zip Hoodie',98,'Black-Tree-Graphic-Zip-Up-Hoodie-TCM1764-0451_3.jpg','him',[['S',41607793705146,1],['M',41607793737914,1],['L',41607793770682,1],['XL',41607793803450,1],['XXL',41607793836218,1]]),
+ G('cotton-patch-beanie-meteorite-black','Alden Beanie',35,'Black-Eco-Friendly-Cotton-Beanie-TAU3832-0164_2.jpg','small',[['One size',41745545691322,1]]),
+ G('sweat-sock-2-pack-meteorite-black-white','Gambier Socks (2-Pack)',16,'Black-2-Pack-Hemp-Blend-High-Sweat-Socks-TAU5865-1320_1_d7c92f93-5f3f-4310-8a14-bc0aa70c33ac.jpg','small',[['S–M',43019731861690,1],['L–XL',43019731894458,1]]),
+ G('valdes-hip-pack-mauve-stone','Valdes Hip Pack',45,'Purple-Recycled-Polyester-Hip-Pack-TAU6250-6295_4.png','small',[['One size',46195090358458,1]]),
+ G('sombrio-clip-bag-golden-brown','Sombrio Clip Bag',30,'Brown-Recycled-Mini-Clip-Bags-TAU6555-0061_3_resized.png','small',[['One size',46195088523450,1]])
+];
+const money=n=>'CA$'+n.toFixed(2);
+const STAR='<svg viewBox="0 0 80 14" aria-hidden="true">'+[0,1,2,3,4].map(k=>`<path transform="translate(${k*16} 0)" d="M7 0l2.1 4.5 4.9.6-3.6 3.3.9 4.9L7 10.9 2.7 13.3l.9-4.9L0 5.1l4.9-.6z" fill="#111827"/>`).join('')+'</svg>';
+function card(p){
+  const price=p.c?`<b>${money(p.p)}</b><s>${money(p.c)}</s>`:(p.p?money(p.p):'');
+  const st=p.n?`<div class="st">${STAR}<span>${p.r.toFixed(1)} (${p.n.toLocaleString('en-CA')})</span></div>`:'';
+  return `<a class="pc" href="https://www.tentree.ca/products/${p.h}"><span class="im"><img src="${img(p.i)}" alt="${p.t}" loading="lazy" width="300" height="375"></span><div class="nm">${p.t}</div><div class="pr">${price}</div>${st}</a>`;
+}
+function fillRail(id,key){document.getElementById(id).innerHTML=DATA[key].map(card).join('')}
+fillRail('rail-na','naW');fillRail('rail-bs','bsM');
+document.getElementById('rail-cats').innerHTML=CATS.map(c=>`<a class="cat" href="https://www.tentree.ca/collections/${c[2]}"><img src="https://www.tentree.ca/cdn/shop/files/${c[1]}?width=500" alt="" loading="lazy" width="350" height="350"><span>${c[0]}</span></a>`).join('');
+document.querySelectorAll('.tabs').forEach(t=>t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));fillRail(t.dataset.group==='na'?'rail-na':'rail-bs',b.dataset.k)}));
+document.querySelectorAll('.arrows').forEach(a=>a.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=document.getElementById('rail-'+a.dataset.rail);r.scrollBy({left:b.dataset.dir*r.clientWidth*.8,behavior:'smooth'})}));
+
+// announcement rotation
+(()=>{const m=[...document.querySelectorAll('.ann-msg')];let i=0;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;setInterval(()=>{m[i].classList.remove('on');i=(i+1)%m.length;m[i].classList.add('on')},4500)})();
+
+// hero
+(()=>{const s=[...document.querySelectorAll('.slide')],d=document.querySelector('.dots');let i=0,t;
+ s.forEach((_,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','Slide '+(k+1));b.onclick=()=>go(k);d.appendChild(b)});
+ const dots=[...d.children];
+ function go(k){s[i].classList.remove('on');dots[i].classList.remove('on');i=(k+s.length)%s.length;s[i].classList.add('on');dots[i].classList.add('on');restart()}
+ function restart(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(()=>go(i+1),7000)}
+ dots[0].classList.add('on');document.querySelectorAll('.hero-ctl .arw').forEach(b=>b.onclick=()=>go(i+ +b.dataset.dir));
+ document.querySelector('.hero').addEventListener('mouseenter',()=>clearInterval(t));document.querySelector('.hero').addEventListener('mouseleave',restart);restart();})();
+
+// counter marquee
+(()=>{const tree='<svg viewBox="0 0 20 20"><path d="M10 1l6 9h-3l4 6h-6v3H9v-3H3l4-6H4z"/></svg>';const one=`<span>124,579,854 <i>Trees we've planted together</i>${tree}</span>`;document.querySelector('.count-track').innerHTML=one.repeat(8)})();
+
+// gift list
+(()=>{
+ const grid=document.getElementById('gl-grid'),items=document.getElementById('gl-items'),forest=document.getElementById('forest');
+ let list=[];let filter='all';
+ const byId={};GIFTS.forEach(g=>g.v.forEach(v=>byId[v[1]]={g,size:v[0]}));
+ function renderGrid(){
+  grid.innerHTML=GIFTS.filter(g=>filter==='all'||g.tag===filter||(filter==='small'&&g.p<50)).map(g=>{
+   const opts=g.v.map(v=>`<option value="${v[1]}" ${v[2]?'':'disabled'}>${v[0]}${v[2]?'':' (sold out)'}</option>`).join('');
+   const first=g.v.find(v=>v[2]);
+   return `<div class="gp"><a class="im" href="https://www.tentree.ca/products/${g.h}"><img src="${img(g.i,500)}" alt="${g.t}" loading="lazy" width="300" height="375"></a><div class="nm">${g.t}</div><div class="pr">${money(g.p)}</div><div class="gp-row">${g.v.length>1?`<select aria-label="Size for ${g.t}">${opts.replace(`value="${first[1]}"`,`value="${first[1]}" selected`)}</select>`:`<select aria-label="Size for ${g.t}" disabled>${opts}</select>`}<button class="add" type="button" data-h="${g.h}">Add</button></div></div>`}).join('');
+ }
+ function renderList(grew){
+  const n=list.length,trees=n*10,sub=list.reduce((a,id)=>a+byId[id].g.p,0);
+  document.getElementById('trees').textContent=trees.toLocaleString('en-CA')+' trees';
+  document.getElementById('count').textContent=n+(n===1?' gift':' gifts');
+  document.getElementById('sub').textContent=money(sub);
+  items.innerHTML=list.map((id,k)=>{const {g,size}=byId[id];return `<li><img src="${img(g.i,120)}" alt=""><div>${g.t}<div class="sz">${size} · ${money(g.p)}</div></div><button type="button" data-k="${k}" aria-label="Remove ${g.t}">Remove</button></li>`}).join('');
+  const have=forest.querySelectorAll('svg').length,want=Math.min(trees,120);
+  if(!n){forest.innerHTML='<div class="empty">Add a gift to plant your first 10 trees</div>'}
+  else{forest.querySelector('.empty')?.remove();
+   if(want>have){for(let k=have;k<want;k++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 12 22');s.innerHTML='<path d="M6 0l5 9H8.5l3 7H7v6H5v-6H.5l3-7H1z"/>';s.style.animationDelay=((k-have)*35)+'ms';forest.appendChild(s)}}
+   else{[...forest.querySelectorAll('svg')].slice(want).forEach(s=>s.remove())}}
+  const cart=document.getElementById('to-cart');
+  if(n){const q={};list.forEach(id=>q[id]=(q[id]||0)+1);cart.href='https://www.tentree.ca/cart/'+Object.entries(q).map(([id,c])=>id+':'+c).join(',');cart.removeAttribute('aria-disabled')}
+  else{cart.href='#';cart.setAttribute('aria-disabled','true')}
+  history.replaceState(null,'',n?'#list='+list.join('.'):location.pathname);
+ }
+ grid.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const sel=b.parentElement.querySelector('select');const id=+sel.value;if(!id)return;list.push(id);renderList(true);b.textContent='Added';b.classList.add('done');setTimeout(()=>{b.textContent='Add';b.classList.remove('done')},1400)});
+ items.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;list.splice(+b.dataset.k,1);renderList()});
+ document.querySelector('.gl-filter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;document.querySelectorAll('.gl-filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderGrid()});
+ document.getElementById('share').addEventListener('click',async()=>{const msg=document.getElementById('share-msg');if(!list.length){msg.textContent='Add a gift first, then copy the link.';return}try{await navigator.clipboard.writeText(location.href);msg.textContent='Link copied. Anyone who opens it sees this list.'}catch(_){msg.textContent=location.href}});
+ const m=location.hash.match(/list=([\d.]+)/);if(m){list=m[1].split('.').map(Number).filter(id=>byId[id]);if(list.length)document.getElementById('gl-title').textContent='A gift list shared with you'}
+ renderGrid();renderList();
+})();
+</script>
+</body>
+</html>
