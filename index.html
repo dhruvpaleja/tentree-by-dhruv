@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>tentree, rebuilt (concept by Dhruv Paleja)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&display=swap">
+<style>
+:root{--bg:#f4f4f2;--ink:#111827;--muted:#555b55;--line:#dcdcd5;--ac:#516559;--acink:#ffffff;--btn:#516559;--btnink:#ffffff;--r:0px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial, sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.kicker{margin-top:40px;font-size:14px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:clamp(32px,4.4vw,56px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:10px 0 14px;max-width:1000px}
+.lead{font-size:20px;line-height:1.5;color:var(--muted);max-width:780px;margin:0 0 26px}
+.ba{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.12);aspect-ratio:1440/900;background:#000;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ba .after{clip-path:inset(0 0 0 50%)}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.2);pointer-events:none}
+.ba .handle:after{content:"\21C6";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.ba label{position:absolute;top:14px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;pointer-events:none}
+.ba .lb{left:14px}.ba .la{right:14px;background:var(--ac);color:var(--acink)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.row{display:flex;gap:12px;margin:22px 0 0;flex-wrap:wrap}
+.btn{background:var(--btn);color:var(--btnink);text-decoration:none;padding:15px 22px;border-radius:var(--r);font-weight:700;font-size:16px}
+.btn.l{background:transparent;color:var(--ink);border:1px solid var(--line)}
+h2{font-size:30px;letter-spacing:-.02em;margin:60px 0 14px;font-weight:800}
+.chg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.chg div{border:1px solid var(--line);border-radius:14px;padding:20px;background:rgba(255,255,255,.6)}
+.chg b{display:block;font-size:18px;margin-bottom:6px}.chg span{color:var(--muted);font-size:15.5px;line-height:1.5}
+.also{font-size:15px;color:var(--muted)}.also li{margin:4px 0}
+footer{margin:70px 0 40px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}footer a{color:var(--ink)}
+
+</style></head><body><div class="wrap">
+<div class="kicker">tentree · holiday landing page concept · 6 Dec 2026</div>
+<h1>Every tentree item plants 10 trees. Your holiday hero sells a shipping code.</h1>
+<p class="lead">Your best story is the one no other gift has: 10 trees per item, a tag code, and an Impact Wallet where the person you gave it to can see their trees. Right now that story lives in the top bar and in a section about 2,200px down the homepage, while the hero says &quot;Free Holiday Shipping&quot;. Your current Meta ads (about 29 live in Canada) are mostly new-arrivals catalogue shots with &quot;every piece plants 10 trees&quot; on the end. I rebuilt the holiday hero around the trees, with a gift-list builder that grows a forest as you add gifts. Drag the slider.</p>
+<div class="ba"><img src="before.png" alt="tentree today"><img class="after" id="after" src="after.png" alt="Rebuilt concept">
+<div class="handle" id="h"></div><label class="lb">Today</label><label class="la">Rebuilt</label>
+<input type="range" min="0" max="100" value="50" id="r" aria-label="Compare before and after"></div>
+<div class="row"><a class="btn" href="home.html">Open the rebuilt landing page &rarr;</a><a class="btn l" href="https://www.tentree.ca/">Compare with the live site</a></div>
+<h2>What changed</h2><div class="chg"><div><b>Lead with the trees</b><span>&quot;Every gift plants 10 trees.&quot; Free shipping stays in the bar, where it already is.</span></div><div><b>Gift list builder</b><span>For her, for him, stocking stuffers: add real products and watch the tree count and the grove grow (10 per item), with a running CAD total.</span></div><div><b>The tag as the twist</b><span>Each gift&#x27;s tree code becomes the unboxing moment: they register it and see where their trees are in the Impact Wallet, plus 25 reward points.</span></div><div><b>Proof up top</b><span>110M+ trees, 10 per item, B Corp. All yours, now in the first screen.</span></div><div><b>Same brand</b><span>Your reforesta and Merlo Neue Round fonts, forest green and stone, your photos and products.</span></div></div>
+<h2>UGC to run to it</h2><p style="color:#555b55;font-size:18px;line-height:1.5;max-width:780px">Your live ads are mostly catalogue cuts. We can turn around 10 UGC ads a week built around the tag: "I gifted my mom a forest" unboxings, secret santa under $50, a Christmas-morning fit check, the family forest. Cut for 9:16 and 4:5. Four concepts are mocked up at the bottom of the rebuilt page.</p>
+
+<footer>Unsolicited redesign concept by Dhruv Paleja, not affiliated with tentree. Ad count and copy from the Meta Ad Library (Canada, 6 Dec 2026). Photos, products, CAD prices and tree facts are tentree&#x27;s own, from tentree.ca.<br>Dhruv Paleja: performance creative and short-form video (2 years), web builds (5 years). <a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a></footer>
+</div><script>const r=document.getElementById('r'),a=document.getElementById('after'),h=document.getElementById('h');r.addEventListener('input',()=>{a.style.clipPath=`inset(0 0 0 ${r.value}%)`;h.style.left=r.value+'%'});</script>
+</body></html>
